@@ -83,8 +83,8 @@ export const tutorials: Tutorial[] = [
 	},
 	{
 		slug: 'mcp',
-		title: "The graph in your AI agent's chat",
-		description: "Sidereal's MCP server shows your repository in the conversation with an AI agent and plays each git operation as it happens: a commit, a merge, and the bar that steps back and forth through them. Then a commit's details, the smaller view of the latest commands, and how to add it to your agent.",
+		title: "The MCP app: the graph in your AI agent's chat",
+		description: "Sidereal's MCP app shows your repository in the conversation with an AI agent and plays each git operation as it happens: a commit, a merge, and the bar that steps back and forth through them. Then a commit's details, the smaller view of the latest commands, and how to add it to your agent.",
 		seconds: 68,
 		width: 1920,
 		height: 1200,

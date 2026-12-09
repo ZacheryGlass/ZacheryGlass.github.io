@@ -12,7 +12,7 @@ import CopyCommand from '../components/CopyCommand.astro';
 
 const name = 'Sidereal: Git Graph, Log & Worktrees';
 const description =
-	"Free Git graph, log and file history with worktrees and submodules, as a desktop app for macOS, Windows and Linux, in VS Code, or in your AI agent's chat. No account, no ads, no telemetry. TortoiseGit-style and actively maintained.";
+	"Free Git graph, log and file history with worktrees and submodules, as a desktop app for macOS, Windows and Linux, in VS Code, or as an MCP app in your AI agent's chat. No account, no ads, no telemetry. TortoiseGit-style and actively maintained.";
 const repo = 'https://github.com/ZacheryGlass/sidereal';
 const media = 'https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media';
 const marketplace = 'https://marketplace.visualstudio.com/items?itemName=zglass.sidereal';
@@ -91,17 +91,17 @@ const screenshots = [
 		<header>
 			<div class="intro">
 				<div>
-					<p class="kind">Desktop app, VS Code extension and MCP server</p>
+					<p class="kind">Desktop app, VS Code extension and MCP app</p>
 					<h1>{name}</h1>
 					<p class="lead">
 						A free Git graph, log and file history, modeled on TortoiseGit's log view, with worktrees and submodules built
-						in. A desktop app for macOS, Windows and Linux, also available as a VS Code extension, and in your AI agent's
-						chat. No account, no ads, no telemetry.
+						in. A desktop app for macOS, Windows and Linux, also available as a VS Code extension, and as an MCP app
+						in your AI agent's chat. No account, no ads, no telemetry.
 					</p>
 					<p class="actions">
 						<a class="button primary" href="#install" data-download>Download the app</a>
 						<a class="button" href="vscode:extension/zglass.sidereal">Install in VS Code</a>
-						<a class="button" href="#install-agents">Add to your AI agent</a>
+						<a class="button" href="#install-agents">Add the MCP app</a>
 					</p>
 					<p class="meta">
 						{release && <span>{release.tag} · released {formatDate(release.date)} · </span>}
@@ -154,10 +154,10 @@ const screenshots = [
 					<p class="meta"><a href={marketplace}>Marketplace</a>{' · '}<a href={openVsx}>Open VSX</a></p>
 				</div>
 				<div class="card agents" id="install-agents">
-					<h3>AI agents (MCP)</h3>
+					<h3>MCP app for AI agents</h3>
 					<p>
-						Sidereal's MCP server, which shows the graph in the chat (<a href="#mcp">what it does</a>). Needs Node 20 or
-						later and Git.
+						Sidereal's MCP app: an MCP server that shows the graph in your agent's chat (<a href="#mcp">what it does</a>).
+						Needs Node 20 or later and Git.
 					</p>
 					<dl class="clients">
 						<dt>VS Code (Copilot Chat)</dt>
@@ -303,10 +303,10 @@ const screenshots = [
 		</section>
 
 		<section aria-labelledby="mcp">
-			<h2 id="mcp">In your AI agent's chat</h2>
+			<h2 id="mcp">MCP app for AI agents</h2>
 			<div class="prose">
 				<p>
-					Sidereal's MCP server shows your repository in the conversation with an AI agent: the graph, its branches, and
+					Sidereal's MCP app shows your repository in the conversation with an AI agent: the graph, its branches, and
 					each commit's details and diffs. The view plays each git operation as it happens, whoever ran it: a commit
 					landing, a merge joining two branches, a rebase moving commits. A bar along its bottom names each one, and steps
 					back and forth through the earlier ones.
@@ -317,7 +317,7 @@ const screenshots = [
 					a repository, and everything stays on your computer.
 				</p>
 				<p>
-					The view shows in Claude Desktop and in VS Code's Copilot Chat, where MCP Apps are still experimental. Other
+					The view shows in Claude Desktop and in VS Code's Copilot Chat, where MCP apps are still experimental. Other
 					clients get the branch, status and latest commits as text. <a href="#install-agents">Add it to your agent</a>.
 				</p>
 			</div>
@@ -475,10 +475,10 @@ const screenshots = [
 						>discussions</a
 					> are public.
 				</dd>
-				<dt>Can my AI agent show me the graph?</dt>
+				<dt>Does Sidereal have an MCP app?</dt>
 				<dd>
-					Yes, with Sidereal's MCP server: in Claude Desktop and VS Code's Copilot Chat as Sidereal's view, elsewhere as
-					text. See <a href="#install-agents">how to add it</a>.
+					Yes: it shows the graph in your AI agent's chat, as Sidereal's view in Claude Desktop and VS Code's Copilot
+					Chat, as text elsewhere. See <a href="#install-agents">how to add it</a>.
 				</dd>
 				<dt>Which versions does Sidereal need?</dt>
 				<dd>The app: macOS 13 or later, Windows 10 or x64 Linux. In VS Code: 1.74 or later. Both need Git 2.33 or later.</dd>
@@ -489,7 +489,7 @@ const screenshots = [
 			<p class="actions">
 				<a class="button primary" href="#install" data-download>Download the app</a>
 				<a class="button" href="vscode:extension/zglass.sidereal">Install in VS Code</a>
-				<a class="button" href="#install-agents">Add to your AI agent</a>
+				<a class="button" href="#install-agents">Add the MCP app</a>
 			</p>
 			<p class="meta">
 				<a href={marketplace}>Marketplace</a>{' · '}<a href={openVsx}>Open VSX</a>
