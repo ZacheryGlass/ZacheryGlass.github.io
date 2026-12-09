@@ -1,7 +1,7 @@
 // Sidereal's tutorial videos, listed on /sidereal/tutorials/ in the order to watch them. A video's files are in
 // public/sidereal/tutorials: <slug>.mp4, and <slug>.jpg, the frame shown before it plays. They are recorded from the
 // app, with a voice saying what the captions say, by marketing/tools/capture/tutorial-videos.mjs in Sidereal's source
-// repository, which writes both files.
+// repository, which writes both files; the MCP server's (mcp), captions alone, by mcp-video.mjs beside it.
 
 export interface Tutorial {
 	/** Names the video's files, and its place on the page (/sidereal/tutorials/#slug). */
@@ -80,6 +80,15 @@ export const tutorials: Tutorial[] = [
 		width: 1920,
 		height: 1200,
 		date: new Date('2026-11-23'),
+	},
+	{
+		slug: 'mcp',
+		title: "The graph in your AI agent's chat",
+		description: "Sidereal's MCP server shows your repository in the conversation with an AI agent and plays each git operation as it happens: a commit, a merge, and the bar that steps back and forth through them. Then a commit's details, the smaller view of the latest commands, and how to add it to your agent.",
+		seconds: 68,
+		width: 1920,
+		height: 1200,
+		date: new Date('2026-12-08'),
 	},
 ];
 
