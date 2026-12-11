@@ -1,0 +1,167 @@
+---
+// A short muted clip that loops in place of a GIF, at a fraction of its weight: <name>.mp4 and <name>.jpg (its first
+// frame) in /sidereal/media. It loads and plays only while it is on screen, and stays paused for those who ask for
+// reduced motion. Its button (shown on hover, on focus, and while it is paused) pauses and plays it. With `eager` (the
+// clip at the top of the page) it loads at once; `still` is the picture those who ask for reduced motion see in its
+// place until they play it.
+interface Props {
+	name: string;
+	width: number;
+	height: number;
+	/** What it shows, for those who can't see it. */
+	label: string;
+	eager?: boolean;
+	still?: string;
+}
+
+const { name, width, height, label, eager = false, still } = Astro.props;
+const media = '/sidereal/media';
+---
+
+<div class="loop-frame">
+	<video
+		class="loop"
+		width={width}
+		height={height}
+		muted
+		loop
+		playsinline
+		preload={eager ? 'auto' : 'none'}
+		poster={eager ? `${media}/${name}.jpg` : undefined}
+		data-poster={`${media}/${name}.jpg`}
+		data-still={still}
+		aria-label={label}
+	>
+		<source src={`${media}/${name}.mp4`} type="video/mp4" />
+	</video>
+	<button class="loop-toggle" type="button" aria-label="Play">
+		<svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+			<path d="M4.5 2.6v10.8a.6.6 0 0 0 .92.5l8.3-5.4a.6.6 0 0 0 0-1L5.42 2.1a.6.6 0 0 0-.92.5z"></path>
+		</svg>
+		<svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+			<rect x="3.5" y="2.5" width="3" height="11" rx="0.75"></rect>
+			<rect x="9.5" y="2.5" width="3" height="11" rx="0.75"></rect>
+		</svg>
+	</button>
+</div>
+
+<script>
+	// Each clip plays while a third of it is on screen and pauses once it's off, so only what is seen is downloaded and
+	// drawn. Its poster is asked for as it nears the screen. Paused with its button, it stays paused until played again.
+	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const heldByHand = new WeakSet<HTMLVideoElement>();
+
+	function sync(frame: HTMLElement, video: HTMLVideoElement) {
+		frame.classList.toggle('paused', video.paused);
+		frame.querySelector('.loop-toggle')!.setAttribute('aria-label', video.paused ? 'Play' : 'Pause');
+	}
+
+	function play(video: HTMLVideoElement) {
+		// A browser that won't play by itself (a phone saving data, say) leaves the poster and the Play button.
+		video.play().catch(() => {});
+	}
+
+	const near = new IntersectionObserver(
+		(entries) => {
+			for (const entry of entries) {
+				if (!entry.isIntersecting) continue;
+				const video = entry.target as HTMLVideoElement;
+				if (!video.getAttribute('poster')) video.poster = video.dataset.poster!;
+				near.unobserve(video);
+			}
+		},
+		{ rootMargin: '800px 0px' },
+	);
+
+	const seen = new IntersectionObserver(
+		(entries) => {
+			for (const entry of entries) {
+				const video = entry.target as HTMLVideoElement;
+				if (entry.isIntersecting) {
+					if (!reduced && !heldByHand.has(video)) play(video);
+				} else if (!video.paused) {
+					video.pause();
+				}
+			}
+		},
+		{ threshold: 0.33 },
+	);
+
+	for (const frame of document.querySelectorAll<HTMLElement>('.loop-frame')) {
+		const video = frame.querySelector('video')!;
+		if (reduced && video.dataset.still) video.poster = video.dataset.still;
+		video.addEventListener('play', () => sync(frame, video));
+		video.addEventListener('pause', () => sync(frame, video));
+		frame.querySelector('.loop-toggle')!.addEventListener('click', () => {
+			if (video.paused) {
+				heldByHand.delete(video);
+				play(video);
+			} else {
+				heldByHand.add(video);
+				video.pause();
+			}
+		});
+		sync(frame, video);
+		near.observe(video);
+		seen.observe(video);
+	}
+</script>
+
+<style>
+	.loop-frame {
+		position: relative;
+	}
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+		background: #0d1117;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+	}
+	.loop-toggle {
+		position: absolute;
+		right: 0.625rem;
+		bottom: 0.625rem;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		border: 1px solid color-mix(in srgb, var(--link) 45%, transparent);
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--bg) 82%, transparent);
+		color: var(--heading);
+		fill: currentColor;
+		cursor: pointer;
+		opacity: 0;
+		transition: opacity 0.15s;
+	}
+	.loop-frame:hover .loop-toggle,
+	.loop-toggle:focus-visible,
+	.paused .loop-toggle {
+		opacity: 1;
+	}
+	.loop-toggle:hover {
+		border-color: var(--link);
+	}
+	.loop-toggle:focus-visible {
+		outline: 2px solid var(--link);
+		outline-offset: 2px;
+	}
+	.icon-pause,
+	.paused .icon-play {
+		display: block;
+	}
+	.icon-play,
+	.paused .icon-pause {
+		display: none;
+	}
+	/* With reduced motion the button stays, to play a clip and pause it again. */
+	@media (prefers-reduced-motion: reduce) {
+		.loop-toggle {
+			opacity: 1;
+			transition: none;
+		}
+	}
+</style>
