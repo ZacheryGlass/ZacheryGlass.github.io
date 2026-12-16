@@ -295,8 +295,9 @@ const features: Feature[] = [
 					a repository, and everything stays on your computer.
 				</p>
 				<p>
-					The view shows in Claude Desktop and in VS Code's Copilot Chat, where MCP apps are still experimental. Other
-					clients get the branch, status and latest commits as text. <a href="#install-agents">Add it to your agent</a>.
+					The view shows in Claude Desktop, in the ChatGPT desktop app's Codex chats, and in VS Code's Copilot Chat, where
+					MCP apps are still experimental. Other clients get the branch, status and latest commits as text.{' '}
+					<a href="#install-agents">Add it to your agent</a>.
 				</p>
 			</div>
 			<figure class="shot" style="max-width: 836px">
@@ -410,8 +411,14 @@ const features: Feature[] = [
 							<CopyCommand text="copilot plugin marketplace add ZacheryGlass/sidereal" label="Copy the command that adds the marketplace" />
 							<CopyCommand text="copilot plugin install sidereal@sidereal" label="Copy the command that installs the plugin" />
 						</dd>
-						<dt>Codex CLI</dt>
-						<dd><CopyCommand text="codex mcp add sidereal -- npx -y sidereal-mcp" label="Copy the command" /></dd>
+						<dt>ChatGPT desktop app (Codex) and Codex CLI</dt>
+						<dd>
+							They share their settings, so this adds it to both. Then restart the app:
+							<CopyCommand text="codex mcp add sidereal -- npx -y sidereal-mcp" label="Copy the command that adds the server" />
+							<p class="then">
+								Without the CLI, the <a href={`${repo}#mcp-app-for-ai-agents`}>README</a> has the lines for Codex's settings file.
+							</p>
+						</dd>
 						<dt>Any other client</dt>
 						<dd>An MCP server run by this command: <CopyCommand text="npx -y sidereal-mcp" label="Copy the command" /></dd>
 					</dl>
@@ -512,8 +519,8 @@ const features: Feature[] = [
 				</dd>
 				<dt>Does Sidereal have an MCP app?</dt>
 				<dd>
-					Yes: it shows the graph in your AI agent's chat, as Sidereal's view in Claude Desktop and VS Code's Copilot
-					Chat, as text elsewhere. See <a href="#install-agents">how to add it</a>.
+					Yes: it shows the graph in your AI agent's chat, as Sidereal's view in Claude Desktop, the ChatGPT desktop app's
+					Codex chats and VS Code's Copilot Chat, as text elsewhere. See <a href="#install-agents">how to add it</a>.
 				</dd>
 				<dt>Which versions does Sidereal need?</dt>
 				<dd>The app: macOS 13 or later, Windows 10 or x64 Linux. In VS Code: 1.74 or later. Both need Git 2.33 or later.</dd>
