@@ -82,6 +82,15 @@ export const tutorials: Tutorial[] = [
 		date: new Date('2026-11-23'),
 	},
 	{
+		slug: 'rebasing-submodules',
+		title: 'Rebasing over submodules',
+		description: 'In the desktop app, rebase a branch whose commits move a submodule that main moved too: rebase the submodule along with it, leave it out, or settle each stop yourself with Rebase Submodule. Then one click does it all, with an AI agent settling the conflicts in its files.',
+		seconds: 103,
+		width: 1920,
+		height: 1200,
+		date: new Date('2026-12-16'),
+	},
+	{
 		slug: 'mcp',
 		title: "The MCP app: the graph in your AI agent's chat",
 		description: "Sidereal's MCP app shows your repository in the conversation with an AI agent and plays each git operation as it happens: a commit, a merge, and the bar that steps back and forth through them. Then a commit's details, the smaller view of the latest commands, and how to add it to your agent.",
