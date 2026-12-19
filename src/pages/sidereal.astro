@@ -1,12 +1,13 @@
 ---
 // Sidereal's page. The pictures and clips are in public/sidereal/media, recorded from the desktop app by
 // marketing/tools/capture in Sidereal's source repository (site-media.mjs, drag-gifs.mjs, outside-gifs.mjs); the VS Code
-// screenshot is the README's. If GitHub Pages is turned on for github.com/ZacheryGlass/sidereal, its site takes over
-// this /sidereal/ path.
+// screenshot is the README's, and the film at the top (promo.mp4) is the public repository's media/promo, at 1600 wide.
+// If GitHub Pages is turned on for github.com/ZacheryGlass/sidereal, its site takes over this /sidereal/ path.
 import Base from '../layouts/Base.astro';
 import SiderealNav from '../components/SiderealNav.astro';
 import SiderealSky from '../components/SiderealSky.astro';
 import LoopVideo from '../components/LoopVideo.astro';
+import PromoVideo from '../components/PromoVideo.astro';
 import { latestRelease } from '../data/github';
 import { formatDate, person } from '../data/site';
 import { formatLength, tutorials } from '../data/tutorials';
@@ -36,8 +37,7 @@ const claudeDesktopConfig = `{
   }
 }`;
 const release = await latestRelease('ZacheryGlass/sidereal');
-// The desktop app's window: the picture a link to the page shows, and the page's in place of its clip for those who ask
-// for reduced motion.
+// The desktop app's window: the picture a link to the page shows.
 const appWindow = new URL(`${media}/app-window.jpg`, Astro.site).href;
 
 const structuredData = {
@@ -193,13 +193,11 @@ const features: Feature[] = [
 		</header>
 
 		<figure class="hero">
-			<LoopVideo
-				name="hero"
-				width={1920}
-				height={1200}
-				eager
-				still={`${media}/app-window.jpg`}
-				label="The desktop app: a branch dragged onto main and merged, the merge previewed first; then a commit opened, its files below the graph and one file's diff beside them"
+			<PromoVideo
+				name="promo"
+				width={1600}
+				height={900}
+				label="A minute and a half of the desktop app, with music: the commit graph and a commit's diff, a branch dragged onto main and rebased after its plan, commits dragged out into a new branch, a commit cherry-picked by dragging it, one change of a file staged, a pull planned with AI combining a clash, and a deleted branch brought back with Undo"
 			/>
 		</figure>
 

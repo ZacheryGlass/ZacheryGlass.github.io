@@ -1,0 +1,178 @@
+---
+// The promo film at the top of Sidereal's page: <name>.mp4 and <name>.jpg (its poster) in /sidereal/media. Unlike a
+// LoopVideo it has music and the browser's own controls. It starts by itself without sound while it is on screen (not
+// for those who ask for reduced motion, who get the poster and the controls), and its "Play with sound" button starts
+// it over with its music.
+interface Props {
+	name: string;
+	width: number;
+	height: number;
+	/** What it shows, for those who can't see it. */
+	label: string;
+}
+
+const { name, width, height, label } = Astro.props;
+const media = '/sidereal/media';
+---
+
+<div class="promo-frame">
+	<video
+		class="promo"
+		width={width}
+		height={height}
+		muted
+		loop
+		playsinline
+		controls
+		preload="metadata"
+		poster={`${media}/${name}.jpg`}
+		aria-label={label}
+	>
+		<source src={`${media}/${name}.mp4`} type="video/mp4" />
+	</video>
+	<button class="promo-sound" type="button">
+		<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+			<path d="M7.4 2.3 4.2 5H2.1a.6.6 0 0 0-.6.6v4.8c0 .33.27.6.6.6h2.1l3.2 2.7a.6.6 0 0 0 1-.46V2.76a.6.6 0 0 0-1-.46z"
+			></path>
+			<path
+				class="waves"
+				d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.8a6 6 0 0 1 0 8.4"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.3"
+				stroke-linecap="round"></path>
+		</svg>
+		Play with sound
+	</button>
+</div>
+
+<script>
+	// The film plays, muted, while a third of it is on screen, and pauses once it's off. Paused by hand, it stays paused
+	// until it is played again.
+	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	// In a frame, as the home page's peel shows this page, the film waits for the page itself: there it would play out of
+	// sight, fetched for nothing, and start over when the page loads.
+	const framed = window.top !== window;
+
+	for (const frame of document.querySelectorAll<HTMLElement>('.promo-frame')) {
+		const video = frame.querySelector('video')!;
+		const button = frame.querySelector<HTMLButtonElement>('.promo-sound')!;
+		let heldByHand = false;
+		let pausedByScroll = false;
+		let onScreen = false;
+
+		const play = () => {
+			// A browser that won't play by itself (a phone saving data, say) leaves the poster and the controls.
+			video.play().catch(() => {});
+		};
+		const pauseForScroll = () => {
+			if (video.paused) return;
+			pausedByScroll = true;
+			video.pause();
+		};
+		video.addEventListener('pause', () => {
+			if (!pausedByScroll) heldByHand = true;
+			pausedByScroll = false;
+		});
+		video.addEventListener('play', () => {
+			heldByHand = false;
+			pausedByScroll = false;
+		});
+		// The button is for the film without its sound: with sound on, the browser's controls are enough.
+		const sync = () => frame.classList.toggle('with-sound', !video.muted && video.volume > 0);
+		video.addEventListener('volumechange', sync);
+		button.addEventListener('click', () => {
+			video.muted = false;
+			if (video.volume === 0) video.volume = 1;
+			video.currentTime = 0;
+			play();
+			// The button goes as the sound comes on. Pressed from the keyboard, it hands its focus to the film, whose
+			// controls are next, so the focus isn't lost with it.
+			if (button.matches(':focus-visible')) video.focus({ preventScroll: true });
+		});
+		sync();
+		// In a picture-in-picture window or in full screen the film is watched there, wherever its place on the page is: a
+		// phone turned on its side moves that place. An iPhone's full screen is the video's own, not the document's.
+		const shownElsewhere = () =>
+			document.pictureInPictureElement === video ||
+			document.fullscreenElement === video ||
+			(video as HTMLVideoElement & { webkitDisplayingFullscreen?: boolean }).webkitDisplayingFullscreen === true;
+		// Back from there to a place off screen, the film pauses as if it had scrolled there.
+		for (const type of ['leavepictureinpicture', 'fullscreenchange', 'webkitendfullscreen']) {
+			video.addEventListener(type, () => {
+				if (!onScreen && !shownElsewhere()) pauseForScroll();
+			});
+		}
+
+		new IntersectionObserver(
+			(entries) => {
+				// Several crossings can come at once when the page is busy: only the last says where the film is now.
+				onScreen = entries[entries.length - 1].isIntersecting;
+				if (onScreen) {
+					if (!reduced && !framed && !heldByHand && video.paused) play();
+				} else if (!shownElsewhere()) {
+					pauseForScroll();
+				}
+			},
+			{ threshold: 0.33 },
+		).observe(video);
+	}
+</script>
+
+<style>
+	.promo-frame {
+		position: relative;
+	}
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		background: #050914;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+	}
+	.promo-sound {
+		position: absolute;
+		/* The film's top left corner is the one it never writes in. */
+		top: 0.625rem;
+		left: 0.625rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.3rem 0.7rem;
+		border: 1px solid color-mix(in srgb, #9db4ff 55%, transparent);
+		border-radius: 999px;
+		background: color-mix(in srgb, #050914 78%, transparent);
+		color: #ffffff;
+		fill: currentColor;
+		font: inherit;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.promo-sound:hover {
+		border-color: #9db4ff;
+	}
+	.promo-sound:focus-visible {
+		outline: 2px solid var(--link);
+		outline-offset: 2px;
+	}
+	.with-sound .promo-sound {
+		display: none;
+	}
+	/* On a narrower page the film is smaller and the button isn't: in its corner it would lie over the end of the film's
+	   own captions, so it goes below the film. It keeps its room while it is hidden, and the page doesn't jump. */
+	@media (max-width: 58rem) {
+		.promo-sound {
+			position: static;
+			display: flex;
+			width: fit-content;
+			margin: 0.5rem 0 0 auto;
+		}
+		.with-sound .promo-sound {
+			display: flex;
+			visibility: hidden;
+		}
+	}
+</style>
