@@ -112,7 +112,7 @@ export const tutorials: Tutorial[] = [
 		slug: 'rebasing-submodules',
 		title: 'Rebasing over submodules',
 		description: 'In the desktop app, rebase a branch whose commits move a submodule that main moved too: rebase the submodule along with it, leave it out, or settle each stop yourself with Rebase Submodule. Then one click does it all, with an AI agent settling the conflicts in its files.',
-		seconds: 104,
+		seconds: 108,
 		width: 1920,
 		height: 1200,
 		date: new Date('2026-12-16'),
