@@ -1,9 +1,11 @@
 ---
 // The animated night sky behind the Sidereal page. Commits light up one by one as stars in a slowly turning sky, then
 // the constellation straightens into the Sidereal mark, landing in the element marked data-sky-mark beside the page's
-// own title and scrolling away with it. The sky stays fixed behind the page, turning slowly on its own.
+// own title or text and scrolling away with it. The sky stays fixed behind the page, turning slowly on its own.
 // The intro plays once; with reduced motion the sky shows its last frame and stays still. The page's h1 carries the
 // name for screen readers and search engines, so the canvas is hidden from them.
+//
+// Where the mark's place is further down the page, the commits wait until it has scrolled into view.
 //
 // The home page's peel (PagePeel) shows this page in a frame as it curls away, then navigates here. The framed copy
 // stays dark, the color the intro starts from, and the page the peel lands on waits a second before its intro, so the
@@ -264,6 +266,8 @@
 		reduced = matchMedia('(prefers-reduced-motion: reduce)');
 		raf = 0;
 		start: number | null = null;
+		/** When the commits started to light up, in seconds from the start: once the mark's place is in view. */
+		lit: number | null = null;
 		last = 0;
 		/** When the page last scrolled, so the sky keeps up with it at full frame rate. */
 		scrolled = 0;
@@ -325,26 +329,27 @@
 				// Until the intro starts, the canvas stays empty and the sky's own background shows.
 				if (t < 0) return;
 				// Once settled, 30 frames a second is plenty for a slow sky, unless the page is scrolling.
-				if (t > SETTLED && now - this.last < 32 && now - this.scrolled > 200) return;
+				if (t > SETTLED && (this.lit === null || t - this.lit > SETTLED) && now - this.last < 32 && now - this.scrolled > 200) return;
 				this.last = now;
 				this.draw(t, true);
 			};
 			this.raf = requestAnimationFrame(frame);
 		}
 
-		/** Lands the mark on its anchor, which scrolls with the page. */
+		/** Lands the mark on its anchor, which scrolls with the page. Returns whether all of it is in view, or above. */
 		placeMark(s: Scene) {
 			const box = this.anchor?.getBoundingClientRect();
 			const frame = this.cv.getBoundingClientRect();
 			if (box?.width && box.height) {
 				s.fitMark((box.left - frame.left) / SCALE, (box.top - frame.top) / SCALE, box.width / SCALE, box.height / SCALE);
 			}
+			return !box?.height || box.bottom <= frame.bottom;
 		}
 
 		draw(t: number, moving: boolean) {
 			const { c } = this;
 			const s = this.scene!;
-			this.placeMark(s);
+			if (this.placeMark(s)) this.lit ??= t;
 			c.setTransform(1, 0, 0, 1, 0, 0);
 			c.clearRect(0, 0, this.cv.width, this.cv.height);
 			// Draw in design units from here on.
@@ -352,7 +357,8 @@
 			c.globalAlpha = 1;
 			c.globalCompositeOperation = 'source-over';
 			this.drawSky(s, t, moving);
-			this.drawGraph(s, t);
+			if (!moving) this.drawGraph(s, t);
+			else if (this.lit !== null) this.drawGraph(s, t - this.lit);
 			const { W, H } = s;
 			const vg = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, Math.max(W, H) * 0.66);
 			vg.addColorStop(0, 'rgba(0,0,0,0)');

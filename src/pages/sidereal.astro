@@ -167,39 +167,38 @@ const features: Feature[] = [
 	<SiderealSky />
 	<SiderealNav current="overview" />
 	<main>
-		<header>
-			<div class="intro">
-				<div>
-					<p class="kind">Desktop app for macOS, Windows and Linux · also in VS Code and AI agents' chats</p>
-					<h1>{name}</h1>
-					<p class="lead">
-						A free Git graph, log and file history, modeled on TortoiseGit's log view, with worktrees and submodules built
-						in. A desktop app for macOS, Windows and Linux, also available as a VS Code extension, and as an MCP app
-						in your AI agent's chat. No account, no ads, no telemetry.
-					</p>
-					<p class="actions">
-						<a class="button primary" href="#install" data-download>Download the app</a>
-						<a class="button" href="vscode:extension/zglass.sidereal">Install in VS Code</a>
-						<a class="button" href="#install-agents">Add the MCP app</a>
-					</p>
-					<p class="meta">
-						{release && <span>{release.tag} · released {formatDate(release.date)} · </span>}
-						<a href={`${repo}/blob/main/CHANGELOG.md`}>Changelog</a>{' · '}<a href="/sidereal/tutorials/">Tutorials</a
-						>{' · '}<a href={`${repo}/issues`}>Issues</a>{' · '}<a href={`${repo}/discussions`}>Discussions</a>
-					</p>
-				</div>
-				<div class="mark" data-sky-mark></div>
-			</div>
+		<header class="top">
+			<h1>{name}</h1>
+			<p class="actions">
+				<a class="button primary" href="#install" data-download>Download the app</a>
+				<a class="button" href="vscode:extension/zglass.sidereal">Install in VS Code</a>
+				<a class="button" href="#install-agents">Add the MCP app</a>
+			</p>
+			<figure class="hero">
+				<PromoVideo
+					name="promo"
+					width={1600}
+					height={900}
+					label="A minute and a half of the desktop app, with music: the commit graph and a commit's diff, a branch dragged onto main and rebased after its plan, commits dragged out into a new branch, a commit cherry-picked by dragging it, the right-click menu previewing in the graph what each of its actions does, a pull planned with AI combining a clash, a deleted branch brought back with Undo, and the branch labels in the colors of other Git tools, in the dark theme and the light one"
+				/>
+			</figure>
 		</header>
 
-		<figure class="hero">
-			<PromoVideo
-				name="promo"
-				width={1600}
-				height={900}
-				label="A minute and a half of the desktop app, with music: the commit graph and a commit's diff, a branch dragged onto main and rebased after its plan, commits dragged out into a new branch, a commit cherry-picked by dragging it, one change of a file staged, a pull planned with AI combining a clash, and a deleted branch brought back with Undo"
-			/>
-		</figure>
+		<div class="intro">
+			<div>
+				<p class="lead">
+					A free Git graph, log and file history, modeled on TortoiseGit's log view, with worktrees and submodules built
+					in. A desktop app for macOS, Windows and Linux, also available as a VS Code extension, and as an MCP app
+					in your AI agent's chat. No account, no ads, no telemetry.
+				</p>
+				<p class="meta">
+					{release && <span>{release.tag} · released {formatDate(release.date)} · </span>}
+					<a href={`${repo}/blob/main/CHANGELOG.md`}>Changelog</a>{' · '}<a href="/sidereal/tutorials/">Tutorials</a
+					>{' · '}<a href={`${repo}/issues`}>Issues</a>{' · '}<a href={`${repo}/discussions`}>Discussions</a>
+				</p>
+			</div>
+			<div class="mark" data-sky-mark></div>
+		</div>
 
 		<section class="why" aria-labelledby="why">
 			<h2 id="why" class="visually-hidden">Why Sidereal</h2>
@@ -621,13 +620,31 @@ const features: Feature[] = [
 	main {
 		max-width: 56rem;
 		margin: 0 auto;
-		padding: 3rem 1.5rem 5rem;
+		padding: 2rem 1.5rem 5rem;
 	}
-	/* The text, with the place the sky's mark lands beside it, or above it on phones. */
+	/* The first screen: the name, the ways to get it, and the whole film. The film is as wide as leaves it all in the
+	   window below them, wider than the page's text where there is room. */
+	.top {
+		--film: min(100vw - 3rem, 72rem, max((100svh - 14.25rem) * 16 / 9, 26rem));
+		text-align: center;
+	}
+	.top .actions {
+		margin-top: 1rem;
+		justify-content: center;
+	}
+	.hero {
+		width: var(--film);
+		margin: 1.5rem 0 0 calc(50% - var(--film) / 2);
+	}
+	/* What it is, with the place the sky's mark lands beside it, or above it on phones. */
 	.intro {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 10rem;
 		gap: 2rem;
+		margin-top: 2.5rem;
+	}
+	.mark {
+		min-height: 11rem;
 	}
 	@media (max-width: 40rem) {
 		.intro {
@@ -639,12 +656,7 @@ const features: Feature[] = [
 			height: 11rem;
 		}
 	}
-	.kind {
-		font-size: 0.8125rem;
-		color: var(--muted);
-	}
 	h1 {
-		margin-top: 0.25rem;
 		font-family: var(--font-display);
 		font-size: 2rem;
 		font-weight: 700;
@@ -653,7 +665,6 @@ const features: Feature[] = [
 		letter-spacing: -0.015em;
 	}
 	.lead {
-		margin-top: 0.75rem;
 		max-width: 42rem;
 		font-size: 1.125rem;
 	}
@@ -701,9 +712,6 @@ const features: Feature[] = [
 		height: auto;
 		border: 1px solid var(--border);
 		border-radius: 8px;
-	}
-	.hero {
-		margin-top: 2.5rem;
 	}
 	.zoom {
 		display: block;
