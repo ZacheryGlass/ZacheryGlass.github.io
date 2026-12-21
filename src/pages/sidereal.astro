@@ -85,12 +85,22 @@ const features: Feature[] = [
 	{
 		id: 'drag',
 		title: 'Drag to merge, rebase or cherry-pick',
-		text: 'Drop a branch or a commit on another branch, and a menu says what the drop can do. A merge, rebase or cherry-pick is laid out in the graph before it runs, and a rebase lets you reword, squash or drop its commits on the way.',
+		text: 'Drop a branch or a commit on another branch, and a menu says what the drop can do. A merge, rebase or cherry-pick is laid out in the graph before it runs, and a rebase says whether it would stop on a conflict, and in which file. Reword, squash or drop its commits on the way.',
 		video: 'drag-rebase',
 		width: 1500,
 		height: 900,
-		alt: 'A branch label dragged onto main: the drop menu previews the rebase, which then lists its three commits before it runs',
+		alt: 'A branch label dragged onto main: the graph previews the rebase, a plan of its three commits says that no conflicts are expected, Rebase runs it, and the notice after it offers Undo',
 		more: { href: `${repo}/blob/main/docs/drag-and-drop.md`, label: 'Drag and drop guide' },
+	},
+	{
+		id: 'pull',
+		title: 'See what a pull brings in',
+		text: "When you have commits or edits of your own, Pull shows what comes in and from whom before anything moves, lets you rebase or merge, and warns when an incoming commit conflicts with a file you are editing.",
+		image: 'pull-plan.jpg',
+		width: 2200,
+		height: 738,
+		alt: "The plan of a pull above the graph: two new commits from origin/main, by whom, two ways to combine them with a commit of one's own, and a warning about an edit to server.ts",
+		more: { href: '/sidereal/tutorials/#pulling', label: 'Tutorial' },
 	},
 	{
 		id: 'hunks',
@@ -257,6 +267,10 @@ const features: Feature[] = [
 					cherry-pick, revert, reset, tag, stash, notes, patches, push, pull and fetch, with the reflog one menu away.
 				</li>
 				<li>
+					<strong>Undo</strong> in the toolbar lists the recent changes Sidereal made, such as a deleted branch, discarded
+					changes, a reset or a merge, and puts each back (<a href="/sidereal/tutorials/#undoing">tutorial</a>).
+				</li>
+				<li>
 					<strong>Commit</strong> from the form above the files, or <strong>Commit &amp; Push</strong> at once.{' '}
 					<strong>Write with AI</strong> drafts the message from the staged changes with Claude Code, Codex or GitHub
 					Copilot CLI, whichever you have.
@@ -362,7 +376,7 @@ const features: Feature[] = [
 								>Open Anyway</strong
 							> in <strong>System Settings &gt; Privacy &amp; Security</strong>; on earlier versions, right-click the app in
 							Finder and choose <strong>Open</strong>. On Windows, choose <strong>More info &gt; Run anyway</strong>. On
-							Linux, make the AppImage executable first (<code>chmod +x Sidereal-*.AppImage</code>).
+							Linux, make the AppImage executable first (<code>chmod +x Sidereal*.AppImage</code>).
 						</p>
 					</details>
 				</div>
@@ -480,7 +494,7 @@ const features: Feature[] = [
 					</li>
 					<li>
 						The Repo and Branches dropdowns, the commit details view and the right-click menus work the way you expect;
-						filters live behind the funnel button.
+						filters live behind <strong>More Filters...</strong> in the filter field's search menu.
 					</li>
 					<li>
 						Requests that stayed open in Git Graph's tracker are here: filtering by path, notes, patches and a pinned
